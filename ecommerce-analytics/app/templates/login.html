@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-body">
+
+<div class="login-container">
+
+    <div class="login-left">
+        <h1>📊 Analytics Platform</h1>
+        <p>Turn your data into powerful insights.</p>
+    </div>
+
+    <div class="login-card">
+        <h2>Welcome Back 👋</h2>
+        <p class="subtext">Login to continue</p>
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit" onclick="this.innerText='Logging in...'">
+                Login →
+            </button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{error}}</p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>

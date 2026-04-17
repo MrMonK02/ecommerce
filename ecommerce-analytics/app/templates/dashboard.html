@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>📊 Dashboard</h1>
+
+<div class="charts">
+    <div class="chart-box">
+        <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <canvas id="pieChart"></canvas>
+    </div>
+</div>
+
+<div class="chart-box">
+    <canvas id="lineChart"></canvas>
+</div>
+
+<div class="chart-box">
+    <h3>👥 Customer Segmentation</h3>
+    <canvas id="segmentChart"></canvas>
+</div>
+
+<div class="chart-box">
+    <h3>📊 RFM Segments</h3>
+    <canvas id="rfmChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+try {
+
+let names = {{ names | tojson | safe }};
+let spent = {{ spent | tojson | safe }};
+let months = {{ months | tojson | safe }};
+let revenue = {{ revenue | tojson | safe }};
+let segments = {{ segments | tojson | safe }};
+let counts = {{ counts | tojson | safe }};
+let rfm_segments = {{ rfm_segments | tojson | safe }};
+let rfm_values = {{ rfm_values | tojson | safe }};
+
+// BAR
+new Chart(document.getElementById("barChart"), {
+    type: "bar",
+    data: { labels: names, datasets: [{ data: spent }] }
+});
+
+// PIE
+new Chart(document.getElementById("pieChart"), {
+    type: "pie",
+    data: { labels: names, datasets: [{ data: spent }] }
+});
+
+// LINE
+new Chart(document.getElementById("lineChart"), {
+    type: "line",
+    data: { labels: months, datasets: [{ data: revenue }] }
+});
+
+// SEGMENT
+if (segments.length > 0) {
+    new Chart(document.getElementById("segmentChart"), {
+        type: "pie",
+        data: { labels: segments, datasets: [{ data: counts }] }
+    });
+}
+
+// RFM (SAFE)
+if (rfm_segments.length > 0) {
+    new Chart(document.getElementById("rfmChart"), {
+        type: "doughnut",
+        data: { labels: rfm_segments, datasets: [{ data: rfm_values }] }
+    });
+}
+
+} catch(e) {
+    console.log("ERROR:", e);
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>📊 Analytics</h2>
+    <a href="/overview">Overview</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/predict">Prediction</a>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="top-left">
+        Analytics Dashboard
+    </div>
+
+    <div class="top-right">
+        👤 {{ session.get('user', 'Guest') }}
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

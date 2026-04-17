@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>🤖 Churn Prediction</h1>
+
+<form method="POST">
+    <input type="number" name="orders" placeholder="Number of Orders" required>
+    <input type="number" name="spent" placeholder="Total Spent" required>
+
+    <button type="submit">Predict</button>
+</form>
+
+{% if result %}
+<div class="card">
+    <h2>{{ result }}</h2>
+    <h3>Risk Score: {{ probability }}</h3>
+</div>
+{% endif %}
+
+{% if probability %}
+<div class="chart-box">
+    <h3>📊 Churn Risk Meter</h3>
+    <canvas id="gaugeChart"></canvas>
+</div>
+{% endif %}
+
+
+<div class="chart-box">
+    <h3>📌 Try Examples</h3>
+    <ul>
+        <li>1 order, ₹100 → High Churn</li>
+        <li>5 orders, ₹2000 → Medium</li>
+        <li>10 orders, ₹5000 → Low Churn</li>
+    </ul>
+</div>
+<script>
+    
+{% if probability %}
+
+let prob = parseFloat("{{ probability.replace('%','') }}");
+
+new Chart(document.getElementById("gaugeChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["Risk", "Safe"],
+        datasets: [{
+            data: [prob, 100 - prob],
+        }]
+    },
+    options: {
+        rotation: -90,
+        circumference: 180,
+        cutout: "70%",
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+
+{% endif %}
+</script>
+
+{% endblock %}
